@@ -1,0 +1,365 @@
+LogLevel:
+  get:
+    summary: Get the application log level value
+    operationId: get-loglevels
+    description: Returns the application log level value
+    responses:
+      "200":
+        description: Log level set to [VALUE]
+        content: {}
+    tags:
+      - Log Level
+  parameters: []
+  post:
+    summary: Set the application log level value
+    description: "Sets the application log level value via the `level` query parameter. Accepted values are: `DEBUG`,`INFO`, `WARN`, `ERROR`"
+    parameters:
+      - $ref: "./openapi.yml#/components/parameters/LogLevel"
+    tags:
+      - Log Level
+    operationId: post-loglevel
+    responses:
+      "200":
+        description: Log level set to [VALUE]
+Health:
+  get:
+    summary: Health Check
+    operationId: get-health
+    description: Health check endpoint that returns info about application status
+    tags:
+      - Health
+    requestBody:
+      content: {}
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content:
+          application/json:
+            schema:
+              $ref: "./openapi.yml#/components/schemas/HealthCheck"
+            examples:
+              $ref: "./openapi.yml#/components/examples/HealthCheck"
+    security: []
+ChatMessages:
+  parameters:
+    - $ref: "./openapi.yml#/components/parameters/ChatLocation"
+  get:
+    summary: Get chat messages with pagination and filtering for the location and character specified in the path
+    operationId: get-chat-messages
+    tags:
+      - Chat
+    parameters:
+      - $ref: "./openapi.yml#/components/parameters/Pagination"
+      - $ref: "./openapi.yml#/components/parameters/Filter"
+    requestBody:
+      content: {}
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content:
+          application/json:
+            schema:
+              $ref: "./openapi.yml#/components/schemas/ChatMessagesResponse"
+            examples:
+              $ref: "./openapi.yml#/components/examples/ChatMessagesResponse_1"
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "404":
+        $ref: "./openapi.yml#/components/responses/NotFound"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+ChaosMagic:
+  parameters:
+    - $ref: "./openapi.yml#/components/parameters/ChatLocation"
+  post:
+    summary: Get chat messages with pagination and filtering for the location and character specified in the path
+    operationId: post-chaos-magic
+    tags:
+      - Chat
+    requestBody:
+      content: {}
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content: {}
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "404":
+        $ref: "./openapi.yml#/components/responses/NotFound"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+CharactersPublicInfo:
+  get:
+    summary: Get characters' public info with pagination and filtering
+    operationId: get-characters
+    tags:
+      - Characters
+    parameters:
+      - $ref: "./openapi.yml#/components/parameters/Pagination"
+      - $ref: "./openapi.yml#/components/parameters/Filter"
+    requestBody:
+      content: {}
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content:
+          application/json:
+            schema:
+              $ref: "./openapi.yml#/components/schemas/PublicCharactersResponse"
+            examples:
+              $ref: "./openapi.yml#/components/examples/PublicCharactersResponse_1"
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "404":
+        $ref: "./openapi.yml#/components/responses/NotFound"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+CharactersPrivateInfo:
+  get:
+    summary: Get characters' private info with pagination and filtering
+    operationId: get-characters
+    tags:
+      - Characters
+    parameters:
+      - $ref: "./openapi.yml#/components/parameters/Pagination"
+      - $ref: "./openapi.yml#/components/parameters/Filter"
+    requestBody:
+      content: {}
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content:
+          application/json:
+            schema:
+              $ref: "./openapi.yml#/components/schemas/PrivateCharactersResponse"
+            examples:
+              $ref: "./openapi.yml#/components/examples/PrivateCharactersResponse_1"
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "404":
+        $ref: "./openapi.yml#/components/responses/NotFound"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+  post:
+    summary: Add a new character in the database
+    operationId: post-character
+    tags:
+      - Characters
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: "./openapi.yml#/components/schemas/CreateCharacterRequest"
+          examples:
+            $ref: "./openapi.yml#/components/examples/CreateCharacterRequest_1"
+    responses:
+      "201":
+        description: ""
+        headers: {}
+        content: {}
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+Abilities:
+  get:
+    summary: Get all possible character's abilities with pagination and filtering
+    operationId: get-all-characters-abilities
+    tags:
+      - Characters
+    parameters:
+      - $ref: "./openapi.yml#/components/parameters/Pagination"
+      - $ref: "./openapi.yml#/components/parameters/Filter"
+    requestBody:
+      content: {}
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content:
+          application/json:
+            schema:
+              $ref: "./openapi.yml#/components/schemas/AbilitiesList"
+            examples:
+              $ref: "./openapi.yml#/components/examples/AbilitiesList_1"
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "404":
+        $ref: "./openapi.yml#/components/responses/NotFound"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+CharactersLogin:
+  post:
+    summary: Login a character
+    operationId: post-character-login
+    tags:
+      - Characters
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: "./openapi.yml#/components/schemas/LoginCharacterRequest"
+          examples:
+            $ref: "./openapi.yml#/components/examples/LoginCharacterRequest_1"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              $ref: "./openapi.yml#/components/schemas/LoginCharacterResponse"
+            examples:
+              $ref: "./openapi.yml#/components/examples/LoginCharacterResponse_1"
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+    security: []
+UpdateCharacter:
+  parameters:
+    - $ref: "./openapi.yml#/components/parameters/CharacterName"
+  patch:
+    summary: Update a character in the database
+    operationId: patch-character
+    tags:
+      - Characters
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: "./openapi.yml#/components/schemas/PrivateCharacter"
+          examples:
+            $ref: "./openapi.yml#/components/examples/PrivateCharacter_1"
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content: {}
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+CharacterAbilities:
+  parameters:
+    - $ref: "./openapi.yml#/components/parameters/CharacterName"
+  put:
+    summary: Replace all of the abilities of a character with the provided ones
+    operationId: put-character-abilities
+    tags:
+      - Characters
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: "./openapi.yml#/components/schemas/CharacterAbilitiesList"
+          examples:
+            $ref: "./openapi.yml#/components/examples/CharacterAbilitiesList_1"
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content: {}
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "404":
+        $ref: "./openapi.yml#/components/responses/NotFound"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+CharacterOwnedItems:
+  parameters:
+    - $ref: "./openapi.yml#/components/parameters/CharacterName"
+  put:
+    summary: Replace all of the owned items of a character with the provided ones
+    operationId: put-character-owned-items
+    tags:
+      - Characters
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: "./openapi.yml#/components/schemas/CharacterOwnedItemsList"
+          examples:
+            $ref: "./openapi.yml#/components/examples/CharacterOwnedItemsList_1"
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content: {}
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "404":
+        $ref: "./openapi.yml#/components/responses/NotFound"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"
+Notification:
+  post:
+    summary: Replace all of the owned items of a character with the provided ones
+    operationId: put-character-owned-items
+    tags:
+      - Staff
+    requestBody:
+      content:
+        application/json:
+          schema:
+            $ref: "./openapi.yml#/components/schemas/Notification"
+          examples:
+            $ref: "./openapi.yml#/components/examples/Notification_1"
+    responses:
+      "200":
+        description: ""
+        headers: {}
+        content: {}
+      "400":
+        $ref: "./openapi.yml#/components/responses/BadRequest"
+      "401":
+        $ref: "./openapi.yml#/components/responses/Unauthorized"
+      "403":
+        $ref: "./openapi.yml#/components/responses/Forbidden"
+      "404":
+        $ref: "./openapi.yml#/components/responses/NotFound"
+      "500":
+        $ref: "./openapi.yml#/components/responses/InternalServerError"

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="shadows-of-new-orleans-backend">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="shadows-of-new-orleans-backend Rest API">
+    <meta name="keywords" content="shadows-of-new-orleans-backend Rest API">
+
+    <title>shadows-of-new-orleans-backend Rest API</title>
+
+    <!-- <link rel="apple-touch-icon" sizes="57x57" href="https://web.wurfl.io/assets/img/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="https://web.wurfl.io/assets/img/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="https://web.wurfl.io/assets/img/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="https://web.wurfl.io/assets/img/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="https://web.wurfl.io/assets/img/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="https://web.wurfl.io/assets/img/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="https://web.wurfl.io/assets/img/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://web.wurfl.io/assets/img/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://web.wurfl.io/assets/img/favicon/apple-icon-180x180.png">
+
+    <link rel="icon" type="image/png" sizes="192x192" href="https://web.wurfl.io/assets/img/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://web.wurfl.io/assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="https://web.wurfl.io/assets/img/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://web.wurfl.io/assets/img/favicon/favicon-16x16.png"> -->
+</head>
+<body>
+  <style>
+   .tryBtn:hover {
+       cursor: pointer;
+    }
+  </style>
+  <div id="redoc-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/redoc@2.0.0/bundles/redoc.standalone.min.js"> </script>
+  <script src="https://cdn.jsdelivr.net/gh/wll8/redoc-try@1.4.1/dist/try.js"></script>
+  <script>
+    initTry({
+      openApi: `/api/v1/docs/openapi.yml`,
+      redocOptions: {scrollYOffset: 50},
+    })
+  </script>
+</body>
+</html>

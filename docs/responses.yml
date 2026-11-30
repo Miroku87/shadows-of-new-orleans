@@ -1,0 +1,49 @@
+Message:
+  description: A simple message.
+  content:
+    application/json:
+      schema:
+        $ref: "./openapi.yml#/components/schemas/Message"
+BadRequest:
+  description: Something in the request is not valid.
+  content:
+    application/json:
+      schema:
+        $ref: "./openapi.yml#/components/schemas/ErrorResponse"
+Unauthorized:
+  description: User not allowed to perform this operation.
+  content:
+    application/json:
+      schema:
+        $ref: "./openapi.yml#/components/schemas/ErrorResponse"
+Forbidden:
+  description: Accessing the resource is forbidden.
+  content:
+    application/json:
+      schema:
+        $ref: "./openapi.yml#/components/schemas/ErrorResponse"
+NotFound:
+  description: The requested resource was not found on the system.
+  content:
+    application/json:
+      schema:
+        $ref: "./openapi.yml#/components/schemas/ErrorResponse"
+UnprocessableContent:
+  description: The request was well-formed but was unable to be followed due to
+    semantic errors.
+  content:
+    application/json:
+      schema:
+        $ref: "./openapi.yml#/components/schemas/ErrorResponse"
+InternalServerError:
+  description: There have been issues while trying to send a response.
+  content:
+    application/json:
+      schema:
+        $ref: "./openapi.yml#/components/schemas/ErrorResponse"
+NotImplemented:
+  description: This endpoint has not been implemented yet.
+  content:
+    application/json:
+      schema:
+        $ref: "./openapi.yml#/components/schemas/ErrorResponse"

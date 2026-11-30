@@ -1,0 +1,785 @@
+/*
+  Bootstrap 5.3 restyled with the design tokens (see docs/design.md). Rules are scoped to
+  [data-bs-theme="dark"] so they outrank Bootstrap whatever the stylesheet order.
+*/
+
+/* Theme variables. The *-rgb triplets mirror tokens because Bootstrap utilities need raw channels. */
+:root[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bs-body-bg: var(--ground);
+  --bs-body-bg-rgb: 23, 42, 43;
+  --bs-body-color: var(--ink);
+  --bs-body-color-rgb: 239, 230, 210;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-weight: 500;
+  --bs-body-line-height: 1.55;
+  --bs-emphasis-color: var(--ink);
+  --bs-emphasis-color-rgb: 239, 230, 210;
+  --bs-heading-color: var(--ink);
+  --bs-secondary-color: var(--ink-muted);
+  --bs-secondary-color-rgb: 189, 179, 156;
+  --bs-secondary-bg: var(--surface);
+  --bs-secondary-bg-rgb: 28, 49, 50;
+  --bs-tertiary-color: var(--ink-muted);
+  --bs-tertiary-bg: var(--surface-raised);
+  --bs-tertiary-bg-rgb: 38, 61, 62;
+  --bs-border-color: var(--line);
+  --bs-border-color-translucent: var(--line);
+  --bs-border-radius: var(--radius-md);
+  --bs-border-radius-sm: var(--radius-sm);
+  --bs-border-radius-lg: var(--radius-lg);
+  --bs-link-color: var(--link);
+  --bs-link-color-rgb: 227, 199, 126;
+  --bs-link-hover-color: var(--gilt-shine);
+  --bs-link-hover-color-rgb: 252, 246, 186;
+  --bs-focus-ring-color: var(--focus-ring);
+  --bs-form-valid-color: var(--verdigris);
+  --bs-form-valid-border-color: var(--verdigris);
+  --bs-form-invalid-color: var(--blood-text);
+  --bs-form-invalid-border-color: var(--blood-text);
+
+  --bs-primary: var(--gold);
+  --bs-primary-rgb: 201, 162, 74;
+  --bs-primary-text-emphasis: var(--gold-light);
+  --bs-primary-bg-subtle: var(--gold-tint);
+  --bs-primary-border-subtle: var(--gold-deep);
+  --bs-secondary: var(--ink-muted);
+  --bs-secondary-rgb: 189, 179, 156;
+  --bs-secondary-text-emphasis: var(--ink-muted);
+  --bs-secondary-bg-subtle: var(--surface-raised);
+  --bs-secondary-border-subtle: var(--line);
+  --bs-success: var(--verdigris);
+  --bs-success-rgb: 134, 205, 176;
+  --bs-success-text-emphasis: var(--verdigris);
+  --bs-success-bg-subtle: var(--verdigris-tint);
+  --bs-success-border-subtle: var(--verdigris);
+  --bs-danger: var(--blood-text);
+  --bs-danger-rgb: 239, 149, 133;
+  --bs-danger-text-emphasis: var(--blood-text);
+  --bs-danger-bg-subtle: var(--blood-tint);
+  --bs-danger-border-subtle: var(--blood);
+  --bs-warning: var(--amber);
+  --bs-warning-rgb: 231, 167, 90;
+  --bs-warning-text-emphasis: var(--amber);
+  --bs-warning-bg-subtle: var(--amber-tint);
+  --bs-warning-border-subtle: var(--amber);
+  --bs-info: var(--info);
+  --bs-info-rgb: 169, 195, 214;
+  --bs-info-text-emphasis: var(--info);
+  --bs-info-bg-subtle: var(--info-tint);
+  --bs-info-border-subtle: var(--info);
+}
+
+/* The original AVIF keeps the chalk grain; the WebP line is the fallback for browsers without image-set.
+   Plain strings in image-set: url() there gets rewritten twice by Vite and warns at build. */
+[data-bs-theme="dark"] body {
+  background: var(--ground) url("/ui/backgrounds/teal-blackboard.webp") center / cover fixed;
+  background-image: image-set("/ui/backgrounds/teal-blackboard.avif" type("image/avif"), "/ui/backgrounds/teal-blackboard.webp" type("image/webp"));
+}
+
+[data-bs-theme="dark"] :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  font-family: var(--font-ui);
+  font-weight: 400;
+}
+
+[data-bs-theme="dark"] :focus-visible {
+  outline: var(--stroke-rule) solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Buttons: every regular .btn is a plaque; fill on ::before, rim on ::after (see ornaments.css). */
+[data-bs-theme="dark"] .btn {
+  --plaque-fill: none;
+  --plaque-rim: var(--line-strong);
+  --plaque-color: var(--gold-light);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  --bs-btn-color: var(--plaque-color);
+  --bs-btn-hover-color: var(--plaque-color);
+  --bs-btn-active-color: var(--plaque-color);
+  --bs-btn-disabled-color: var(--plaque-color);
+  --bs-btn-focus-box-shadow: none;
+  --bs-btn-font-family: var(--font-ui);
+  --bs-btn-font-size: 17px;
+  --bs-btn-font-weight: 400;
+  --bs-btn-padding-x: var(--space-4);
+  --bs-btn-padding-y: var(--space-2);
+  --bs-btn-line-height: 1.2;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  letter-spacing: 0.02em;
+  transition: filter 0.2s ease, color 0.2s ease;
+}
+
+[data-bs-theme="dark"] .btn:not(.btn-sm, .btn-link, .dropdown-toggle)::before,
+[data-bs-theme="dark"] .btn:not(.btn-sm, .btn-link, .dropdown-toggle)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+[data-bs-theme="dark"] .btn:not(.btn-sm, .btn-link, .dropdown-toggle)::before {
+  inset: 0;
+  background: var(--plaque-fill);
+  --scoop-r: 8px;
+  mask: var(--scoop-fill);
+}
+
+[data-bs-theme="dark"] .btn:not(.btn-sm, .btn-link, .dropdown-toggle)::after {
+  inset: 0;
+  background: var(--plaque-rim);
+  --scoop-r: 8px;
+  --scoop-w: var(--stroke-hairline);
+  mask: var(--scoop-line);
+}
+
+/* Dropdown plaques keep Bootstrap's caret on ::after, so ::before alone draws the fill or the edge. */
+[data-bs-theme="dark"] .btn.dropdown-toggle:not(.btn-sm, .btn-link)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--plaque-rim);
+  --scoop-r: 8px;
+  --scoop-w: var(--stroke-hairline);
+  mask: var(--scoop-line);
+}
+
+[data-bs-theme="dark"] :is(.btn-primary, .btn-secondary, .btn-danger).dropdown-toggle:not(.btn-sm)::before {
+  background: var(--plaque-fill);
+  mask: var(--scoop-fill);
+}
+
+/* Filled plaques: the rim is engraved 3px inside, concentric with the edge (meets it at 7.6px). */
+[data-bs-theme="dark"] :is(.btn-primary, .btn-secondary, .btn-danger):not(.btn-sm)::after {
+  inset: 3px;
+  --scoop-r: 11px;
+  --scoop-o: 3px;
+  --scoop-t: 7.6px;
+}
+
+[data-bs-theme="dark"] .btn-primary {
+  --plaque-fill: var(--brass-gradient);
+  --plaque-rim: var(--gold-deep);
+  --plaque-color: var(--on-gold);
+}
+
+[data-bs-theme="dark"] .btn-secondary {
+  --plaque-fill: var(--silver-gradient);
+  --plaque-rim: var(--silver-deep);
+  --plaque-color: var(--on-gold);
+}
+
+[data-bs-theme="dark"] .btn-danger {
+  --plaque-fill: var(--blood);
+  --plaque-rim: var(--blood-text);
+  --plaque-color: var(--ink);
+}
+
+[data-bs-theme="dark"] .btn-success,
+[data-bs-theme="dark"] .btn-outline-success {
+  --plaque-color: var(--verdigris);
+}
+
+[data-bs-theme="dark"] .btn-warning,
+[data-bs-theme="dark"] .btn-outline-warning {
+  --plaque-color: var(--amber);
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+  --plaque-color: var(--blood-text);
+}
+
+[data-bs-theme="dark"] .btn:not(.btn-link):hover {
+  filter: brightness(1.08) drop-shadow(0 0 8px rgba(201, 162, 74, 0.45));
+}
+
+[data-bs-theme="dark"] .btn:not(.btn-primary, .btn-secondary, .btn-danger, .btn-sm):hover {
+  --plaque-rim: var(--gold);
+}
+
+[data-bs-theme="dark"] .btn:not(.btn-link):active {
+  filter: brightness(0.92);
+}
+
+[data-bs-theme="dark"] .btn:disabled,
+[data-bs-theme="dark"] .btn.disabled {
+  --bs-btn-disabled-opacity: 0.5;
+  filter: none;
+}
+
+/* Small buttons are ribbons: a label between two rules, with a diamond at each end. */
+[data-bs-theme="dark"] .btn-sm {
+  --ribbon-rule: var(--line-strong);
+  --ribbon-fill: transparent;
+  --plaque-color: var(--ink-muted);
+  --bs-btn-bg: var(--ribbon-fill);
+  --bs-btn-hover-bg: var(--ribbon-fill);
+  --bs-btn-active-bg: var(--ribbon-fill);
+  --bs-btn-disabled-bg: var(--ribbon-fill);
+  --bs-btn-border-color: var(--ribbon-rule);
+  --bs-btn-hover-border-color: var(--ribbon-rule);
+  --bs-btn-active-border-color: var(--ribbon-rule);
+  --bs-btn-disabled-border-color: var(--ribbon-rule);
+  --bs-btn-border-width: var(--stroke-hairline);
+  --bs-btn-border-radius: 0;
+  --bs-btn-font-size: 14px;
+  --bs-btn-padding-x: 18px;
+  --bs-btn-padding-y: var(--space-1);
+  min-height: 28px;
+  border-inline-width: 0;
+}
+
+/* A dropdown ribbon keeps Bootstrap's caret as its ::after; only the left diamond is drawn. */
+[data-bs-theme="dark"] .btn-sm:not(.btn-link)::before,
+[data-bs-theme="dark"] .btn-sm:not(.btn-link, .dropdown-toggle)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+[data-bs-theme="dark"] .btn-sm:not(.btn-link)::before {
+  left: 6px;
+}
+
+[data-bs-theme="dark"] .btn-sm:not(.btn-link, .dropdown-toggle)::after {
+  right: 6px;
+}
+
+[data-bs-theme="dark"] .btn-sm.dropdown-toggle {
+  --bs-btn-padding-x: 14px;
+  padding-left: 18px;
+}
+
+[data-bs-theme="dark"] .btn-sm.btn-primary {
+  --plaque-color: var(--gold-light);
+  --ribbon-fill: var(--gold-tint);
+  --ribbon-rule: var(--gold);
+}
+
+[data-bs-theme="dark"] .btn-sm:is(.btn-danger, .btn-outline-danger) {
+  --plaque-color: var(--blood-text);
+  --ribbon-fill: var(--blood-tint);
+  --ribbon-rule: var(--blood-text);
+}
+
+[data-bs-theme="dark"] .btn-sm:not(.btn-link):hover {
+  --plaque-color: var(--gold-light);
+  --ribbon-rule: var(--gold);
+  filter: none;
+}
+
+[data-bs-theme="dark"] .btn-sm:is(.btn-danger, .btn-outline-danger):hover {
+  --plaque-color: var(--ink);
+  --ribbon-fill: var(--blood);
+  --ribbon-rule: var(--blood-text);
+}
+
+/* Icon-only buttons are round medallions; placed after plaques and ribbons so they win the ties. */
+[data-bs-theme="dark"] .btn.btn-icon {
+  --plaque-color: var(--gold);
+  --bs-btn-bg: var(--surface);
+  --bs-btn-hover-bg: var(--surface-raised);
+  --bs-btn-active-bg: var(--surface-raised);
+  --bs-btn-disabled-bg: var(--surface);
+  --bs-btn-border-width: var(--stroke-hairline);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-border-color: var(--gold);
+  --bs-btn-active-border-color: var(--gold);
+  --bs-btn-disabled-border-color: var(--line);
+  --bs-btn-border-radius: var(--radius-pill);
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  --bs-btn-font-size: 16px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  border-inline-width: var(--stroke-hairline);
+}
+
+/* Bootstrap Icons sink glyphs by 0.125em to sit on a text baseline; in a medallion that reads off-center. */
+[data-bs-theme="dark"] .btn.btn-icon :is(.bi, [class^="bi-"]) {
+  line-height: 1;
+}
+
+[data-bs-theme="dark"] .btn.btn-icon :is(.bi, [class^="bi-"])::before {
+  vertical-align: top;
+}
+
+[data-bs-theme="dark"] .btn.btn-icon.btn-sm {
+  --bs-btn-font-size: 14px;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+}
+
+[data-bs-theme="dark"] .btn.btn-icon::before,
+[data-bs-theme="dark"] .btn.btn-icon::after {
+  content: none;
+}
+
+[data-bs-theme="dark"] .btn.btn-icon:is(.btn-danger, .btn-outline-danger) {
+  --plaque-color: var(--blood-text);
+}
+
+[data-bs-theme="dark"] .btn.btn-icon:hover {
+  --plaque-color: var(--gold-light);
+  filter: none;
+  box-shadow: var(--shadow-glow);
+}
+
+[data-bs-theme="dark"] .btn.btn-icon:is(.btn-danger, .btn-outline-danger):hover {
+  --plaque-color: var(--blood-text);
+  --bs-btn-hover-border-color: var(--blood-text);
+  box-shadow: none;
+}
+
+[data-bs-theme="dark"] .btn-link {
+  --plaque-color: var(--link);
+  min-height: 0;
+  padding-inline: 0;
+  border: 0;
+  text-decoration: none;
+}
+
+[data-bs-theme="dark"] .btn-link:hover {
+  --plaque-color: var(--gilt-shine);
+  text-decoration: underline;
+}
+
+/* Close button: Bootstrap's cross drawn in gold through a mask instead of an inverted image. */
+[data-bs-theme="dark"] .btn-close {
+  --bs-btn-close-opacity: 1;
+  --bs-btn-close-hover-opacity: 1;
+  background: var(--gold);
+  filter: none;
+  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 1em no-repeat;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 1em no-repeat;
+}
+
+[data-bs-theme="dark"] .btn-close:hover {
+  background: var(--gilt-shine);
+}
+
+/* Forms */
+[data-bs-theme="dark"] :is(.form-control, .form-select) {
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--ink);
+  background-color: var(--ground-deep);
+  border-color: var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-inset);
+}
+
+/* Long free text (notes, backgrounds) is unreadable in the calligraphic body face: use the reading font like chat and board. */
+[data-bs-theme="dark"] textarea.form-control {
+  font-family: var(--font-reading);
+  font-weight: 400;
+}
+
+/* Floating labels paint their backdrop with --bs-body-bg: point it at the field's own well. */
+[data-bs-theme="dark"] .form-floating {
+  --bs-body-bg: var(--ground-deep);
+}
+
+[data-bs-theme="dark"] .form-floating > label {
+  font-family: var(--font-ui);
+  color: var(--ink-muted);
+}
+
+[data-bs-theme="dark"] :is(.form-control, .form-select):focus {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-inset);
+}
+
+[data-bs-theme="dark"] .form-control::placeholder {
+  color: var(--ink-disabled);
+}
+
+[data-bs-theme="dark"] .form-label,
+[data-bs-theme="dark"] .col-form-label {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+[data-bs-theme="dark"] .form-text {
+  color: var(--ink-muted);
+}
+
+[data-bs-theme="dark"] .form-check-input {
+  background-color: var(--ground-deep);
+  border-color: var(--line-strong);
+}
+
+[data-bs-theme="dark"] .form-check-input:checked {
+  background-color: var(--gold);
+  border-color: var(--gold);
+}
+
+[data-bs-theme="dark"] .form-check-label {
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+
+[data-bs-theme="dark"] .input-group-text {
+  font-family: var(--font-ui);
+  color: var(--ink-muted);
+  background-color: var(--surface-raised);
+  border-color: var(--line-strong);
+}
+
+/* Cards are panels */
+[data-bs-theme="dark"] .card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: var(--line);
+  --bs-card-border-radius: var(--radius-md);
+  --bs-card-cap-bg: transparent;
+  --bs-card-spacer-x: var(--space-4);
+  --bs-card-spacer-y: var(--space-4);
+  box-shadow: var(--shadow-panel);
+}
+
+/* A panel inside a modal steps up one surface, otherwise it disappears into the modal plate. */
+[data-bs-theme="dark"] .modal .card {
+  --bs-card-bg: var(--surface-raised);
+}
+
+[data-bs-theme="dark"] .card-header,
+[data-bs-theme="dark"] .card-title {
+  font-family: var(--font-ui);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+/*
+  Modal: gold plate with scooped corners on ::before, the surface 1px inside it on ::after with a
+  concentric inner line 7px in (radius r+7 around the outer corner, meeting the line at 27.3px).
+*/
+[data-bs-theme="dark"] .modal-content {
+  --modal-r: 28px;
+  --modal-plate: var(--gold);
+  --modal-line: var(--gold-deep);
+  --bs-modal-bg: transparent;
+  --bs-modal-border-width: 0;
+  --bs-modal-box-shadow: none;
+  --bs-modal-header-border-width: 0;
+  --bs-modal-footer-border-width: 0;
+  position: relative;
+  isolation: isolate;
+  padding: 10px;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+}
+
+[data-bs-theme="dark"] .modal-content::before,
+[data-bs-theme="dark"] .modal-content::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+[data-bs-theme="dark"] .modal-content::before {
+  inset: 0;
+  background: var(--modal-plate);
+  --scoop-r: var(--modal-r);
+  mask: var(--scoop-fill);
+}
+
+[data-bs-theme="dark"] .modal-content::after {
+  inset: 1px;
+  --scoop-r: calc(var(--modal-r) + 1px);
+  --scoop-o: 1px;
+  --_in: 6px;
+  --_t: 27.3px;
+  --_line: #0000 34.5px, var(--modal-line) 35px 36px, #0000 36.5px;
+  --_len: calc(100% - 2 * (var(--_in) + var(--_t)));
+  background:
+    radial-gradient(circle at -7px -7px, var(--_line)) left var(--_in) top var(--_in) / var(--_t) var(--_t) no-repeat,
+    radial-gradient(circle at calc(100% + 7px) -7px, var(--_line)) right var(--_in) top var(--_in) / var(--_t) var(--_t) no-repeat,
+    radial-gradient(circle at -7px calc(100% + 7px), var(--_line)) left var(--_in) bottom var(--_in) / var(--_t) var(--_t) no-repeat,
+    radial-gradient(circle at calc(100% + 7px) calc(100% + 7px), var(--_line)) right var(--_in) bottom var(--_in) / var(--_t) var(--_t) no-repeat,
+    linear-gradient(var(--modal-line) 0 0) center top var(--_in) / var(--_len) 1px no-repeat,
+    linear-gradient(var(--modal-line) 0 0) center bottom var(--_in) / var(--_len) 1px no-repeat,
+    linear-gradient(var(--modal-line) 0 0) left var(--_in) center / 1px var(--_len) no-repeat,
+    linear-gradient(var(--modal-line) 0 0) right var(--_in) center / 1px var(--_len) no-repeat,
+    var(--surface);
+  mask: var(--scoop-fill);
+}
+
+/* The 10px padding keeps children inside the inner line; padding below clears the scooped corners. */
+[data-bs-theme="dark"] .modal-header {
+  padding: var(--space-5) var(--space-5) 0;
+}
+
+[data-bs-theme="dark"] .modal-body {
+  padding: var(--space-4) var(--space-5);
+}
+
+[data-bs-theme="dark"] .modal-body:first-child {
+  padding-top: var(--space-6);
+}
+
+[data-bs-theme="dark"] .modal-body:last-child {
+  padding-bottom: var(--space-6);
+}
+
+[data-bs-theme="dark"] .modal-footer {
+  padding: 0 var(--space-5) var(--space-5);
+  gap: var(--space-3);
+}
+
+/* Extra-large modals use the room they have below 1200px instead of dropping to 800px or 500px. */
+@media (min-width: 576px) {
+  [data-bs-theme="dark"] .modal-xl {
+    --bs-modal-width: min(1140px, calc(100vw - 2 * var(--space-4)));
+  }
+}
+
+/* Small modals widen enough for two plaques side by side inside the corners. */
+[data-bs-theme="dark"] .modal-sm {
+  --bs-modal-width: 420px;
+}
+
+[data-bs-theme="dark"] .modal-sm .modal-footer {
+  justify-content: center;
+}
+
+[data-bs-theme="dark"] .modal-title {
+  font-family: var(--font-ui);
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+[data-bs-theme="dark"] .modal-backdrop {
+  --bs-backdrop-bg: rgb(8, 15, 16);
+  --bs-backdrop-opacity: 0.72;
+}
+
+/* Dropdown menus float like toasts: surface-raised, a hairline edge and Kurale entries. */
+[data-bs-theme="dark"] .dropdown-menu {
+  --bs-dropdown-bg: var(--surface-raised);
+  --bs-dropdown-color: var(--ink);
+  --bs-dropdown-border-color: var(--line-strong);
+  --bs-dropdown-border-radius: var(--radius-sm);
+  --bs-dropdown-box-shadow: var(--shadow-panel);
+  --bs-dropdown-link-color: var(--ink);
+  --bs-dropdown-link-hover-color: var(--gold-light);
+  --bs-dropdown-link-hover-bg: var(--gold-tint);
+  --bs-dropdown-link-active-color: var(--on-gold);
+  --bs-dropdown-link-active-bg: var(--gold);
+  --bs-dropdown-divider-bg: var(--line);
+  --bs-dropdown-header-color: var(--ink-muted);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  box-shadow: var(--shadow-panel);
+}
+
+/* Accordions: panels on surface-raised; the chevron is drawn in gold through a mask. */
+[data-bs-theme="dark"] .accordion {
+  --bs-accordion-bg: var(--surface-raised);
+  --bs-accordion-color: var(--ink);
+  --bs-accordion-border-color: var(--line);
+  --bs-accordion-border-radius: var(--radius-md);
+  --bs-accordion-inner-border-radius: var(--radius-md);
+  --bs-accordion-btn-color: var(--ink);
+  --bs-accordion-btn-bg: var(--surface-raised);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-active-color: var(--gold-light);
+  --bs-accordion-active-bg: var(--gold-tint);
+}
+
+[data-bs-theme="dark"] .accordion-button {
+  font-family: var(--font-ui);
+}
+
+[data-bs-theme="dark"] .accordion-button::after {
+  background-image: none;
+  background-color: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e") center / contain no-repeat;
+}
+
+/* Toasts */
+[data-bs-theme="dark"] .toast {
+  --bs-toast-bg: var(--surface-raised);
+  --bs-toast-color: var(--ink);
+  --bs-toast-border-color: var(--line);
+  --bs-toast-border-radius: var(--radius-sm);
+  --bs-toast-box-shadow: var(--shadow-panel);
+  --bs-toast-header-bg: transparent;
+  --bs-toast-header-color: var(--ink);
+  --bs-toast-header-border-color: var(--line);
+  font-size: 16px;
+}
+
+[data-bs-theme="dark"] .toast-header {
+  font-family: var(--font-ui);
+}
+
+/* Badges */
+[data-bs-theme="dark"] .badge {
+  --bs-badge-font-size: 13px;
+  --bs-badge-font-weight: 400;
+  --bs-badge-color: var(--ink-muted);
+  --bs-badge-border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  letter-spacing: 0.05em;
+  background-color: var(--surface-raised);
+}
+
+/* SvelteStrap renders text-bg-*, plain markup bg-*; both set !important colors, so these must too. */
+[data-bs-theme="dark"] .badge:is(.bg-primary, .text-bg-primary) { color: var(--gold-light) !important; background-color: var(--gold-tint) !important; }
+[data-bs-theme="dark"] .badge:is(.bg-success, .text-bg-success) { color: var(--verdigris) !important; background-color: var(--verdigris-tint) !important; }
+[data-bs-theme="dark"] .badge:is(.bg-danger, .text-bg-danger) { color: var(--blood-text) !important; background-color: var(--blood-tint) !important; }
+[data-bs-theme="dark"] .badge:is(.bg-warning, .text-bg-warning) { color: var(--amber) !important; background-color: var(--amber-tint) !important; }
+[data-bs-theme="dark"] .badge:is(.bg-info, .text-bg-info) { color: var(--info) !important; background-color: var(--info-tint) !important; }
+[data-bs-theme="dark"] .badge:is(.bg-secondary, .text-bg-secondary) { color: var(--ink-muted) !important; background-color: var(--surface-raised) !important; }
+
+/* Tabs and pills: selected link in gold-light over a gilt rule with a small diamond. */
+[data-bs-theme="dark"] .nav {
+  --bs-nav-link-color: var(--ink-muted);
+  --bs-nav-link-hover-color: var(--ink);
+  --bs-nav-link-font-weight: 400;
+}
+
+[data-bs-theme="dark"] .nav-tabs {
+  --bs-nav-tabs-border-color: var(--line);
+  --bs-nav-tabs-link-active-bg: transparent;
+  --bs-nav-tabs-link-active-color: var(--gold-light);
+  --bs-nav-tabs-link-active-border-color: transparent;
+  --bs-nav-tabs-link-hover-border-color: transparent;
+  gap: var(--space-5);
+}
+
+[data-bs-theme="dark"] .nav-pills {
+  --bs-nav-pills-link-active-bg: transparent;
+  --bs-nav-pills-link-active-color: var(--gold-light);
+  --bs-nav-pills-border-radius: 0;
+  column-gap: var(--space-5);
+}
+
+[data-bs-theme="dark"] :is(.nav-tabs, .nav-pills:not(.flex-column)) .nav-link {
+  position: relative;
+  padding-inline: 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: 0.03em;
+}
+
+/* Vertical menus use the label size so entries fit the 250px sidebar on one line. */
+[data-bs-theme="dark"] .nav-pills.flex-column .nav-link {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+[data-bs-theme="dark"] .nav-pills.flex-column .nav-link.active {
+  background: var(--gold-tint);
+}
+
+[data-bs-theme="dark"] :is(.nav-tabs, .nav-pills:not(.flex-column)) .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: var(--stroke-rule);
+  background: var(--gold-gradient);
+}
+
+[data-bs-theme="dark"] :is(.nav-tabs, .nav-pills:not(.flex-column)) .nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Progress */
+[data-bs-theme="dark"] .progress {
+  --bs-progress-bg: var(--ground-deep);
+  --bs-progress-border-radius: var(--radius-pill);
+  --bs-progress-box-shadow: var(--shadow-inset);
+  border: var(--stroke-hairline) solid var(--line);
+}
+
+[data-bs-theme="dark"] .progress-bar.bg-primary { background: var(--gold-gradient) !important; }
+[data-bs-theme="dark"] .progress-bar.bg-success { background: var(--verdigris) !important; }
+[data-bs-theme="dark"] .progress-bar.bg-danger { background: var(--blood-text) !important; }
+[data-bs-theme="dark"] .progress-bar.bg-warning { background: var(--amber) !important; }
+[data-bs-theme="dark"] .progress-bar.bg-info { background: var(--info) !important; }
+
+/* Alerts follow the *-bg-subtle / *-text-emphasis variables set above. */
+[data-bs-theme="dark"] .alert {
+  --bs-alert-border-radius: var(--radius-sm);
+  font-size: 16px;
+}
+
+/* Pagination: the current page is a gold tile, the rest sit on the field well. */
+[data-bs-theme="dark"] .pagination {
+  --bs-pagination-color: var(--gold-light);
+  --bs-pagination-bg: var(--ground-deep);
+  --bs-pagination-border-color: var(--line-strong);
+  --bs-pagination-hover-color: var(--gilt-shine);
+  --bs-pagination-hover-bg: var(--surface-raised);
+  --bs-pagination-hover-border-color: var(--gold);
+  --bs-pagination-focus-color: var(--gilt-shine);
+  --bs-pagination-focus-bg: var(--surface-raised);
+  --bs-pagination-focus-box-shadow: none;
+  --bs-pagination-active-color: var(--on-gold);
+  --bs-pagination-active-bg: var(--gold);
+  --bs-pagination-active-border-color: var(--gold);
+  --bs-pagination-disabled-color: var(--ink-disabled);
+  --bs-pagination-disabled-bg: var(--ground-deep);
+  --bs-pagination-disabled-border-color: var(--line);
+  --bs-pagination-border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+}
+
+/* Tables */
+[data-bs-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ink);
+  --bs-table-border-color: var(--line);
+  --bs-table-striped-bg: var(--surface);
+  --bs-table-hover-bg: var(--surface-raised);
+}
+
+/* Column headers stay on one line; a table too wide for its box scrolls inside .table-responsive. */
+[data-bs-theme="dark"] .table th {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Tooltips */
+[data-bs-theme="dark"] .tooltip {
+  --bs-tooltip-bg: var(--surface-raised);
+  --bs-tooltip-color: var(--ink);
+  --bs-tooltip-border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+}

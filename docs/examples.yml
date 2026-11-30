@@ -1,0 +1,266 @@
+HealthCheck:
+  value:
+    alive: true
+    version: 0.1.0
+ChatMessage_1:
+  value:
+    created_at: "2024-01-15T12:00:00Z"
+    chat_room: "piazza"
+    message_type: "public"
+    message: "Ciao a tutti"
+    sender: "Miroku"
+ChatMessage_2:
+  value:
+    created_at: "2024-01-15T12:01:00Z"
+    chat_room: "piazza"
+    message_type: "whisper"
+    message: "Bella flaja!"
+    sender: "Miroku"
+    recipients:
+      - "Demira"
+      - "Kittycat"
+ChatMessage_3:
+  value:
+    created_at: "2024-01-15T12:02:00Z"
+    chat_room: "piazza"
+    message_type: "public"
+    message: "Ti picchio!"
+    sender: "Demira"
+    dice_rolls:
+      - dice_sides: 20
+        dice_value: 15
+        ability:
+          $ref: "./openapi.yml#/components/examples/Ability_1"
+        total: 25
+ChatMessagesResponse_1:
+  value:
+    pagination:
+      total_items: 3
+      total_pages: 1
+      per_page: 10
+    sorting:
+      - field: created_at
+        direction: desc
+    data:
+      - $ref: "./openapi.yml#/components/examples/ChatMessage_3"
+      - $ref: "./openapi.yml#/components/examples/ChatMessage_2"
+      - $ref: "./openapi.yml#/components/examples/ChatMessage_1"
+NewChatMessageRequest_1:
+  value:
+    chat_room: "piazza"
+    message_type: "public"
+    message: "Ti picchio!"
+    sender: "Demira"
+    dice_rolls:
+      - dice_sides: 20
+        dice_value: 15
+        ability:
+          $ref: "./openapi.yml#/components/examples/Ability_1"
+        total: 25
+AbilityStatRequirement_1:
+  value:
+    stat: strength
+    min_value: 10
+AbilityRequirements_1:
+  value:
+    stats:
+      - $ref: "./openapi.yml#/components/examples/AbilityStatRequirement_1"
+    abilities:
+      - Amore violento
+      - Violenza tranquilla
+AbilityDuration_1:
+  value:
+    turns: 1
+    type: turns
+Ability_1:
+  value:
+    name: Amore violento
+    type: passive
+    description: Ti ama talmente tanto che fa male
+    cost: 1
+    at_birth: true
+    stats_modified:
+      - strength
+      - dexterity
+    duration:
+      $ref: "./openapi.yml#/components/examples/AbilityDuration_1"
+    requirements:
+      $ref: "./openapi.yml#/components/examples/AbilityRequirements_1"
+    races:
+      - human
+    sub_races: []
+Ability_2:
+  value:
+    name: Violenza tranquilla
+    type: active
+    description: Ti odia così tanto che fa bene
+    cost: 1
+    at_birth: false
+    stats_modified:
+      - temperament
+    races: []
+    sub_races: []
+Item_1:
+  value:
+    name: Spada di luce
+    description: Una spada luminosa
+    type: weapon
+    quantity: 1
+Item_2:
+  value:
+    name: Dyson portatile
+    description: Eh sapessi!
+    type: tool
+    quantity: 1
+CharacterAbility_1:
+  value:
+    name: Amore violento
+    level: 1
+CharacterAbility_2:
+  value:
+    name: Violenza tranquilla
+    level: 2
+SkillsSet_1:
+  value:
+    strength: 15
+    dexterity: 12
+    constitution: 10
+    intelligence: 14
+    wisdom: 13
+    charisma: 8
+PublicCharacter_1:
+  value:
+    name: Miroku
+    role: admin
+    race: umano
+    sub_race: ""
+    is_approved: true
+    profile_image: https://images.example.com/image.png
+    public_background:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    skills_set:
+      $ref: "./openapi.yml#/components/examples/SkillsSet_1"
+    abilities:
+      - $ref: "./openapi.yml#/components/examples/CharacterAbility_1"
+    public_master_notes:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    owned_items:
+      - $ref: "./openapi.yml#/components/examples/Item_2"
+    last_logged_in_at: 2025-01-15T12:00:00Z
+PrivateCharacter_1:
+  value:
+    name: Miroku
+    role: admin
+    profile_image: https://images.example.com/image.png
+    race: umano
+    sub_race: ""
+    is_approved: true
+    public_background:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    skills_set:
+      $ref: "./openapi.yml#/components/examples/SkillsSet_1"
+    abilities:
+      - $ref: "./openapi.yml#/components/examples/CharacterAbility_1"
+    public_master_notes:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    owned_items:
+      - $ref: "./openapi.yml#/components/examples/Item_2"
+    last_logged_in_at: 2025-01-15T12:00:00Z
+    private_background:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+      Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam,
+      eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+      Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit,
+      sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+      Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit,
+      sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam,
+      quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur?
+      Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur,
+      vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?"
+    private_master_notes:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+      Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam,
+      eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+      Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit,
+      sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+      Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit,
+      sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam,
+      quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur?
+      Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur,
+      vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?"
+    networth: billionaire
+PublicCharactersResponse_1:
+  value:
+    pagination:
+      total_items: 1
+      total_pages: 1
+      per_page: 10
+    sorting:
+      - field: name
+        direction: asc
+    data:
+      - $ref: "./openapi.yml#/components/examples/PublicCharacter_1"
+PrivateCharactersResponse_1:
+  value:
+    pagination:
+      total_items: 1
+      total_pages: 1
+      per_page: 10
+    sorting:
+      - field: name
+        direction: asc
+    data:
+      - $ref: "./openapi.yml#/components/examples/PrivateCharacter_1"
+CreateCharacterRequest_1:
+  value:
+    email: example@email.com
+    password: 345r734798rhfeo98yv90a
+    player_birthdate: 2002-11-02
+    agreements_accepted: true
+LoginCharacterRequest_1:
+  value:
+    email: example@email.com
+    password: 345r734798rhfeo98yv90a
+LoginCharacterResponse_1:
+  value:
+    access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+    refresh_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+    expires_in: 3600
+    character:
+      $ref: "./openapi.yml#/components/examples/PrivateCharacter_1"
+CharacterAbilitiesList_1:
+  value:
+    - $ref: "./openapi.yml#/components/examples/CharacterAbility_1"
+    - $ref: "./openapi.yml#/components/examples/CharacterAbility_2"
+CharacterOwnedItemsList_1:
+  title: CharacterOwnedItemsList
+  type: array
+  items:
+    - $ref: "./openapi.yml#/components/examples/Item_1"
+    - $ref: "./openapi.yml#/components/examples/Item_2"
+AbilitiesList_1:
+  value:
+    - $ref: "./openapi.yml#/components/examples/Ability_1"
+    - $ref: "./openapi.yml#/components/examples/Ability_2"
+Notification_1:
+  value:
+    type: "character_created"
+    message: "Un personaggio è stato creato e inviato per approvazione"

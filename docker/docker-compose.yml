@@ -1,0 +1,29 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ${VITE_PRJ_NAME}-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_HOST: localhost
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql_config:/etc/mysql/conf.d
+    networks:
+      - shadows_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root"]
+      timeout: 20s
+      retries: 10
+      interval: 30s
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  shadows_network:
+    driver: bridge

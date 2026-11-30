@@ -1,0 +1,5 @@
+# docs/examples.yml: fake OpenAPI example credentials and the jwt.io sample token
+docs/examples.yml:generic-api-key:235
+docs/examples.yml:generic-api-key:241
+docs/examples.yml:jwt:244
+docs/examples.yml:jwt:245

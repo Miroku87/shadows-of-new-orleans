@@ -1,0 +1,14 @@
+/* Private message contexts: IN GIOCO speaks in gold, FUORI GIOCO in river mist (see docs/design.md). */
+.pm-context--in_game {
+	--context-color: var(--gold);
+	--context-text: var(--gold-light);
+	--context-tint: var(--gold-tint);
+	--context-on: var(--on-gold);
+}
+
+.pm-context--off_game {
+	--context-color: var(--info);
+	--context-text: var(--info);
+	--context-tint: var(--info-tint);
+	--context-on: var(--ground-deep);
+}

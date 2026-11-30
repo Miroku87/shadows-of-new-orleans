@@ -1,0 +1,41 @@
+/* Art Nouveau ornaments shared by plaques, modals and the frame (see docs/design.md). */
+
+:root {
+  --gold-gradient: linear-gradient(60deg, var(--gilt-shadow) 0%, var(--gilt-shine) 12%, var(--gilt) 23%, var(--gilt-shine) 41%, var(--gilt-shadow) 52%, var(--gilt-shine) 71%, var(--gilt) 84%, var(--gilt-shine) 93%, var(--gilt-shadow) 100%);
+  --brass-gradient: linear-gradient(to top right, var(--brass-500) 0%, var(--brass-400) 20%, var(--brass-300) 40%, var(--brass-400) 60%, var(--brass-500) 70%, var(--brass-200) 100%);
+  --silver-gradient: linear-gradient(to top right, var(--silver) 0%, var(--silver-shine) 40%, var(--silver) 70%, var(--silver-shine) 100%);
+}
+
+/*
+  Scooped corners as mask templates. Set --scoop-r (radius), --scoop-w (line width), --scoop-o (corner
+  center outside the box, for concentric inner lines) and --scoop-t (where the curve meets the edge).
+*/
+.btn::before, .btn::after,
+.modal-content::before, .modal-content::after,
+.sono-frame::before, .sono-frame::after {
+  --scoop-r: 8px;
+  --scoop-w: 1px;
+  --scoop-o: 0px;
+  --scoop-t: var(--scoop-r);
+  --_ring: #0000 calc(var(--scoop-r) - var(--scoop-w)), #000 calc(var(--scoop-r) - var(--scoop-w) + 0.5px) var(--scoop-r), #0000 calc(var(--scoop-r) + 0.5px);
+  --_hole: #0000 var(--scoop-r), #000 calc(var(--scoop-r) + 0.5px);
+  --_neg: calc(var(--scoop-o) * -1);
+  --_far: calc(100% + var(--scoop-o));
+  --scoop-fill:
+    radial-gradient(circle at var(--_neg) var(--_neg), var(--_hole)) top left / 51% 51% no-repeat,
+    radial-gradient(circle at var(--_far) var(--_neg), var(--_hole)) top right / 51% 51% no-repeat,
+    radial-gradient(circle at var(--_neg) var(--_far), var(--_hole)) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle at var(--_far) var(--_far), var(--_hole)) bottom right / 51% 51% no-repeat;
+  --scoop-corners:
+    radial-gradient(circle at var(--_neg) var(--_neg), var(--_ring)) top left / var(--scoop-t) var(--scoop-t) no-repeat,
+    radial-gradient(circle at var(--_far) var(--_neg), var(--_ring)) top right / var(--scoop-t) var(--scoop-t) no-repeat,
+    radial-gradient(circle at var(--_neg) var(--_far), var(--_ring)) bottom left / var(--scoop-t) var(--scoop-t) no-repeat,
+    radial-gradient(circle at var(--_far) var(--_far), var(--_ring)) bottom right / var(--scoop-t) var(--scoop-t) no-repeat;
+  --scoop-sides:
+    linear-gradient(#000 0 0) left center / var(--scoop-w) calc(100% - 2 * var(--scoop-t)) no-repeat,
+    linear-gradient(#000 0 0) right center / var(--scoop-w) calc(100% - 2 * var(--scoop-t)) no-repeat;
+  --scoop-tops:
+    linear-gradient(#000 0 0) top center / calc(100% - 2 * var(--scoop-t)) var(--scoop-w) no-repeat,
+    linear-gradient(#000 0 0) bottom center / calc(100% - 2 * var(--scoop-t)) var(--scoop-w) no-repeat;
+  --scoop-line: var(--scoop-corners), var(--scoop-sides), var(--scoop-tops);
+}

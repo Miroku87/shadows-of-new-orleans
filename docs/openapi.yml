@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: shadows-of-new-orleans-backend Rest API
+  version: 0.1.0
+  contact:
+    name: Andrea Silvestri
+    email: contact@example.com
+  description: shadows-of-new-orleans-backend REST API description.
+servers:
+  - url: https://api.shadowsofneworleans.it/v1
+    description: production
+  - url: https://staging-api.shadowsofneworleans.it/v1
+    description: staging
+tags:
+  - name: Log Level
+    description: log level application operations
+  - name: Health
+    description: health of the application
+paths:
+  "/loglevel":
+    $ref: "./paths.yml#/LogLevel"
+  "/health":
+    $ref: "./paths.yml#/Health"
+  "/chat/{location}/messages/{character}":
+    $ref: "./paths.yml#/ChatMessages"
+  "/chat/{location}/chaos-magic":
+    $ref: "./paths.yml#/ChaosMagic"
+  "/characters/public":
+    $ref: "./paths.yml#/CharactersPublicInfo"
+  "/characters/private":
+    $ref: "./paths.yml#/CharactersPrivateInfo"
+  "/characters/abilities":
+    $ref: "./paths.yml#/Abilities"
+  "/characters/{character}":
+    $ref: "./paths.yml#/UpdateCharacter"
+  "/characters/{character}/abilities":
+    $ref: "./paths.yml#/CharacterAbilities"
+  "/characters/{character}/owned-items":
+    $ref: "./paths.yml#/CharacterOwnedItems"
+  "/notifications":
+    $ref: "./paths.yml#/Notification"
+components:
+  parameters:
+    $ref: "./parameters.yml"
+  schemas:
+    $ref: "./schemas.yml"
+  responses:
+    $ref: "./responses.yml"
+  examples:
+    $ref: "./examples.yml"
+  securitySchemes:
+    API Key:
+      type: apiKey
+      in: cookie
+      name: access_token
+      description: ""
+security:
+  - API Key: []

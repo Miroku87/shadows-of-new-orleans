@@ -1,0 +1,41 @@
+LogLevel:
+  description: Log level value
+  name: level
+  in: query
+  schema:
+    type: string
+  required: true
+Pagination:
+  description: Pagination parameter
+  name: pagination
+  in: query
+  style: form
+  explode: true
+  schema:
+    $ref: "./openapi.yml#/components/schemas/PaginationRequest"
+Sorting:
+  description: Sorting parameter
+  name: sort
+  in: query
+  style: form
+  explode: true
+  schema:
+    $ref: "./openapi.yml#/components/schemas/SortingList"
+Filter:
+  description: Filter parameters
+  name: filter
+  in: query
+  schema:
+    $ref: "./openapi.yml#/components/schemas/Filter"
+ChatLocation:
+  description: Chat location
+  name: location
+  in: path
+  schema:
+    type: string
+CharacterName:
+  description: Character name
+  name: character
+  in: path
+  schema:
+    type: string

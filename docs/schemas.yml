@@ -1,0 +1,658 @@
+Error:
+  title: Error
+  type: object
+  properties:
+    type:
+      type: string
+    message:
+      type: string
+    status:
+      type: integer
+  required:
+    - type
+    - message
+ErrorResponse:
+  title: ErrorResponse
+  type: object
+  additionalProperties: false
+  properties:
+    errors:
+      type: array
+      items:
+        $ref: "./openapi.yml#/components/schemas/Error"
+  required:
+    - errors
+Message:
+  title: Message
+  type: object
+  description: A simple message.
+  properties:
+    message:
+      type: string
+GenericObject:
+  title: GenericObject
+  type: object
+  additionalProperties: true
+PaginationRequest:
+  title: PaginationRequest
+  type: object
+  additionalProperties: false
+  properties:
+    current_page:
+      type: integer
+    per_page:
+      type: integer
+PaginationResponse:
+  title: PaginationResponse
+  type: object
+  additionalProperties: false
+  allOf:
+    - $ref: "./openapi.yml#/components/schemas/PaginationRequest"
+    - type: object
+      properties:
+        total_items:
+          type: integer
+        total_pages:
+          type: integer
+Sorting:
+  title: Sorting
+  type: object
+  additionalProperties: false
+  properties:
+    field:
+      type: string
+    direction:
+      type: string
+      enum:
+        - asc
+        - desc
+SortingList:
+  title: SortingList
+  type: array
+  items:
+    $ref: "./openapi.yml#/components/schemas/Sorting"
+GenericResponse:
+  title: GenericResponse
+  type: object
+  additionalProperties: false
+  properties:
+    pagination:
+      $ref: "./openapi.yml#/components/schemas/PaginationResponse"
+    sorting:
+      type: array
+      items:
+        $ref: "./openapi.yml#/components/schemas/Sorting"
+HealthCheck:
+  type: object
+  properties:
+    alive:
+      type: boolean
+    version:
+      type: string
+Filter:
+  type: string
+  pattern: "^(?:(?P<field>[^=$^~<>;]+)(?P<operator>=|^=|$=|~=|>|<|>=|<=)(?P<value>[^;]*);)*(?P<last_field>[^=$^~<>;]+)(?P<last_operator>=|^=|$=|~=|>|<|>=|<=)(?P<last_value>[^;]*)$"
+  allowReserved: false
+  examples:
+    Not Encoded:
+      value: "expansion_code=A1;expansion_code=A1a;owner=miroku;quantity>=2"
+    Encoded:
+      value: "expansion_code%3DA1%3Bexpansion_code%3DA1a%3Bowner%3Dmiroku%3Bquantity%3E%3D2"
+AbilityStatRequirement:
+  type: object
+  properties:
+    stat:
+      type: string
+    min_value:
+      type: number
+  required:
+    - stat
+    - min_value
+AbilityRequirements:
+  type: object
+  properties:
+    stats:
+      type: array
+      items:
+        $ref: "./openapi.yml#/components/schemas/AbilityStatRequirement"
+    abilities:
+      type: array
+      items:
+        type: string
+AbilityDuration:
+  type: object
+  properties:
+    turns:
+      type: number
+    type:
+      type: string
+      enum:
+        - combat
+        - real_time
+    hours:
+      type: number
+  required:
+    - turns
+    - type
+Ability:
+  type: object
+  properties:
+    name:
+      type: string
+    type:
+      type: string
+      enum:
+        - passive
+        - active
+    races:
+      type: array
+      items:
+        type: string
+    sub_races:
+      type: array
+      items:
+        type: string
+    description:
+      type: string
+    cost:
+      type: number
+    at_birth:
+      type: boolean
+    stats_modified:
+      type: array
+      items:
+        type: string
+    duration:
+      $ref: "./openapi.yml#/components/schemas/AbilityDuration"
+    requirements:
+      $ref: "./openapi.yml#/components/schemas/AbilityRequirements"
+  required:
+    - name
+    - type
+    - races
+    - sub_races
+    - description
+    - cost
+    - at_birth
+CharacterAbility:
+  title: CharacterAbility
+  type: object
+  properties:
+    name:
+      type: string
+    level:
+      type: integer
+  required:
+    - name
+    - level
+DiceRoll:
+  title: DiceRoll
+  type: object
+  additionalProperties: false
+  properties:
+    dice_sides:
+      type: integer
+    dice_roll_result:
+      type: integer
+    ability:
+      $ref: "./openapi.yml#/components/schemas/CharacterAbility"
+    total:
+      type: integer
+    annulled:
+      type: boolean
+    hidden:
+      type: boolean
+  required:
+    - dice_sides
+    - dice_roll_result
+    - total
+ChatMessage:
+  title: ChatMessage
+  type: object
+  additionalProperties: false
+  properties:
+    created_at:
+      type: string
+      format: date-time
+    chat_room:
+      type: string
+    message_type:
+      type: string
+      enum:
+        - whisper
+        - public
+        - master_note
+        - dice_roll_only
+        - dice_roll_only_whisper
+    message:
+      type: string
+    character_tag:
+      type: string
+    message_tag:
+      type: string
+    sender:
+      type: integer
+    recipients:
+      type: array
+      items:
+        type: integer
+    dice_rolls:
+      type: array
+      nullable: true
+      items:
+        $ref: "./openapi.yml#/components/schemas/DiceRoll"
+    required:
+      - created_at
+      - chat_room
+      - message_type
+      - message
+      - sender
+ChatMessagesResponse:
+  title: ChatMessagesResponse
+  type: object
+  allOf:
+    - $ref: "./openapi.yml#/components/schemas/GenericResponse"
+    - type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "./openapi.yml#/components/schemas/ChatMessage"
+NewChatMessageRequest:
+  title: NewChatMessageRequest
+  type: object
+  properties:
+    message:
+      type: string
+    message_type:
+      type: string
+      enum:
+        - whisper
+        - public
+        - master_note
+        - dice_roll
+    chat_room:
+      type: string
+    recipients:
+      type: array
+      nullable: true
+      items:
+        type: string
+    dice_rolls:
+      type: array
+      nullable: true
+      items:
+        $ref: "./openapi.yml#/components/schemas/DiceRoll"
+SkillsSet:
+  title: SkillsSet
+  type: object
+  additionalProperties: false
+  properties:
+    strength:
+      type: integer
+    dexterity:
+      type: integer
+    constitution:
+      type: integer
+    intelligence:
+      type: integer
+    charisma:
+      type: integer
+    temperament:
+      type: integer
+    spark:
+      type: integer
+Item:
+  title: Item
+  type: object
+  additionalProperties: false
+  properties:
+    name:
+      type: string
+    description:
+      type: string
+    quantity:
+      type: integer
+    type:
+      type: string
+      enum:
+        - weapon
+        - defense
+        - potion
+        - common item
+        - magic item
+CharacterSettings:
+  title: CharacterSettings
+  type: object
+  additionalProperties: false
+  properties:
+    board_thread_message_sort:
+      type: string
+      enum:
+        - asc
+        - desc
+    font_size:
+      type: string
+      enum:
+        - small
+        - medium
+        - large
+PublicCharacter:
+  title: Character
+  type: object
+  additionalProperties: false
+  properties:
+    name:
+      type: string
+    role:
+      type: string
+      enum:
+        - player
+        - master
+        - admin
+    profile_image:
+      type: string
+      format: url
+    public_background:
+      type: string
+      format: html
+    race:
+      type: string
+    sub_race:
+      type: string
+    skills_set:
+      $ref: "./openapi.yml#/components/schemas/SkillsSet"
+    abilities:
+      type: array
+      items:
+        $ref: "./openapi.yml#/components/schemas/CharacterAbility"
+    public_master_notes:
+      type: string
+    owned_items:
+      type: array
+      items:
+        $ref: "./openapi.yml#/components/schemas/Item"
+      is_approved:
+        type: boolean
+    last_logged_in_at:
+      type: string
+      format: date-time
+PrivateCharacter:
+  title: PrivateCharacter
+  type: object
+  allOf:
+    - $ref: "./openapi.yml#/components/schemas/PublicCharacter"
+    - type: object
+      properties:
+        private_background:
+          type: string
+          format: html
+        private_master_notes:
+          type: string
+          format: html
+        experience:
+          type: integer
+        last_ability_purchase_at:
+          type: string
+          format: date-time
+        is_visible:
+          type: boolean
+        settings:
+          $ref: "./openapi.yml#/components/schemas/CharacterSettings"
+PublicCharactersResponse:
+  title: CharactersResponse
+  type: object
+  allOf:
+    - $ref: "./openapi.yml#/components/schemas/GenericResponse"
+    - type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "./openapi.yml#/components/schemas/PublicCharacter"
+PrivateCharactersResponse:
+  title: CharactersResponse
+  type: object
+  allOf:
+    - $ref: "./openapi.yml#/components/schemas/GenericResponse"
+    - type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "./openapi.yml#/components/schemas/PrivateCharactersResponse"
+CreateCharacterRequest:
+  title: CreateCharacterRequest
+  type: object
+  properties:
+    email:
+      type: string
+    password:
+      type: string
+    player_birthday:
+      type: string
+      format: date
+    agreements_accepted:
+      type: boolean
+    name:
+      type: string
+    race:
+      type: string
+    skills_set:
+      $ref: "./openapi.yml#/components/schemas/SkillsSet"
+CreateCharacterResponse:
+  title: CreateCharacterResponse
+  type: object
+  allOf:
+    - type: object
+      properties:
+        data:
+          $ref: "./openapi.yml#/components/schemas/CreateCharacterRequest"
+LoginCharacterRequest:
+  title: LoginCharacterRequest
+  type: object
+  properties:
+    email:
+      type: string
+    password:
+      type: string
+LoginCharacterResponse:
+  title: LoginCharacterResponse
+  type: object
+  properties:
+    access_token:
+      type: string
+    refresh_token:
+      type: string
+    expires_in:
+      type: integer
+    character:
+      $ref: "./openapi.yml#/components/schemas/PrivateCharacter"
+CharacterOwnedItemsList:
+  title: CharacterOwnedItemsList
+  type: array
+  items:
+    $ref: "./openapi.yml#/components/schemas/Item"
+CharacterAbilitiesList:
+  title: CharacterAbilitiesList
+  type: array
+  items:
+    $ref: "./openapi.yml#/components/schemas/CharacterAbility"
+AbilitiesList:
+  title: CharacterAbilitiesList
+  type: array
+  items:
+    $ref: "./openapi.yml#/components/schemas/Ability"
+Notification:
+  title: Notification
+  type: object
+  parameters:
+    type:
+      type: string
+    message:
+      type: string
+    extra_data:
+      $ref: "./openapi.yml#/components/schemas/GenericObject"
+LocationMasterNote:
+  title: LocationMasterNote
+  type: object
+  properties:
+    note:
+      type: string
+    created_by:
+      type: string
+    created_at:
+      type: string
+      format: date-time
+    starts_at:
+      type: string
+      format: date-time
+    expires_at:
+      type: string
+      format: date-time
+  required:
+    - note
+    - created_by
+    - created_at
+    - starts_at
+Location:
+  title: Location
+  type: object
+  properties:
+    name:
+      type: string
+    description:
+      type: string
+    image:
+      type: string
+      format: url
+    type:
+      type: string
+      enum:
+        - public
+        - private
+    master_notes:
+      type: array
+      items:
+        $ref: "./openapi.yml#/components/schemas/LocationMasterNote"
+    characters_in_location:
+      type: array
+      items:
+        type: string
+BoardMessage:
+  title: BoardMessage
+  type: object
+  properties:
+    created_by:
+      type: string
+    created_at:
+      type: string
+      format: date-time
+    title:
+      type: string
+    message:
+      type: string
+    is_thread:
+      type: boolean
+    thread_parent:
+      description: the ID of the thread parent
+      type: string
+    quote:
+      $ref: "./openapi.yml#/components/schemas/BoardMessage"
+    is_pinned:
+      type: boolean
+    pin_priority:
+      type: integer
+    staff_only:
+      type: boolean
+    read_by:
+      type: array
+      items:
+        type: string
+    guild:
+      type: string
+    tags:
+      type: array
+      items:
+        type: string
+        enum:
+          - quest
+          - crafting
+          - character-growth
+          - character-modification
+          - in-game-issues
+          - off-game-issues
+          - items
+    type:
+      type: string
+      enum:
+        - on-game
+        - off-game
+        - tickets
+        - staff
+        - guild
+BoardMessagesList:
+  title: BoardMessagesList
+  type: array
+  items:
+    $ref: "./openapi.yml#/components/schemas/BoardMessage"
+PrivateMessage:
+  title: PrivateMessage
+  type: object
+  properties:
+    title:
+      type: string
+    message:
+      type: string
+    created_by:
+      type: string
+    created_at:
+      type: string
+      format: date-time
+    read_by:
+      type: array
+      items:
+        type: string
+    recipients:
+      type: array
+      items:
+        type: string
+    is_main:
+      type: boolean
+    main_parent:
+      description: the ID of the main parent
+      type: string
+    type:
+      type: string
+      enum:
+        - off-game
+        - on-game
+Alert:
+  title: Alert
+  type: object
+  properties:
+    title:
+      type: string
+    message:
+      type: string
+    created_by:
+      type: string
+    created_at:
+      type: string
+      format: date-time
+    starts_at:
+      type: string
+      format: date-time
+    expires_at:
+      type: string
+      format: date-time
+    read_by:
+      type: array
+      items:
+        type: string
+    dismissed_by:
+      type: array
+      items:
+        type: string
+    show_again_after_hours:
+      type: number

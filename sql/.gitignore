@@ -1,0 +1,4 @@
+# Ignore generated SQL files (they are generated from migrations and seed data)
+schema.sql
+seed-staging.sql
+seed-production.sql

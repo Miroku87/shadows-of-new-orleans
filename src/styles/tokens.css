@@ -1,0 +1,94 @@
+/* Design tokens, generated from the Design System artifact (see docs/design.md). Do not edit by hand. */
+
+:root {
+  /* Color */
+  --ground: #172a2b;
+  --ground-deep: #0d1819;
+  --surface: #1c3132;
+  --surface-raised: #263d3e;
+  --scrim: rgba(8, 15, 16, 0.72);
+  --line: #4a6566;
+  --line-strong: #7a9595;
+  --ink: #efe6d2;
+  --ink-muted: #bdb39c;
+  --ink-disabled: #7d8a86;
+  --gold: #c9a24a;
+  --gold-light: #e3c77e;
+  --gold-deep: #8a6a24;
+  --gold-tint: #3a3118;
+  --on-gold: #1a1408;
+  --gilt-shadow: #b38728;
+  --gilt: #bf953f;
+  --gilt-shine: #fcf6ba;
+  --brass-500: #c5be6a;
+  --brass-400: #cec982;
+  --brass-300: #d7d49a;
+  --brass-200: #e1deb0;
+  --bronze: #645618;
+  --silver: #c3c7c9;
+  --silver-shine: #e6e9ea;
+  --silver-deep: #7d8287;
+  --blood: #8e2a24;
+  --blood-text: #ef9585;
+  --blood-tint: #3b1d1b;
+  --verdigris: #86cdb0;
+  --verdigris-tint: #173b33;
+  --amber: #e7a75a;
+  --amber-tint: #3d2c14;
+  --info: #a9c3d6;
+  --info-tint: #1c2f3d;
+  --lilac: #d4a5d6;
+  --link: var(--gold-light);
+  --focus-ring: var(--gilt-shine);
+
+  /* Typography */
+  --font-display: "Troemys Deco", Georgia, serif;
+  --font-ui: Kurale, Georgia, serif;
+  --font-body: "Cormorant Upright", "Cormorant Garamond", Georgia, serif;
+  --font-ornament: "Troemys Ornaments", serif;
+  --font-mono: ui-monospace, "Courier New", monospace;
+  --font-reading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --frame-corner: 40px;
+
+  /* Stroke */
+  --stroke-hairline: 1px;
+  --stroke-rule: 2px;
+  --stroke-frame: 4px;
+
+  /* Shadow */
+  --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 1px rgba(201, 162, 74, 0.4), 0 0 16px rgba(201, 162, 74, 0.28);
+}
+
+@font-face {
+  font-family: "Troemys Deco";
+  src: url("/fonts/troemys_deco.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Troemys Ornaments";
+  src: url("/fonts/troemys_ornaments.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
